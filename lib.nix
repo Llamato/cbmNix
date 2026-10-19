@@ -159,7 +159,7 @@ in
       debug ? false,
       ...
     }@args:
-    pkgs.stdenv.mkDerivation {
+    pkgs.stdenv.mkDerivationNoCC {
       inherit name src;
       buildPhase = ''
         runHook preBuild
@@ -220,7 +220,7 @@ in
 
       nameArgs = lib.concatMapStringsSep " -o " (f: "-name ${lib.escapeShellArg f}") includedFiles;
     in
-    pkgs.stdenv.mkDerivation {
+    pkgs.stdenv.mkDerivationNoCC {
       inherit name src;
 
       buildPhase = ''
@@ -269,7 +269,7 @@ in
       ...
     }@args:
     assert (lib.assertOneOf "cbmFileType" cbmFileType petcatSupportedCbmFileTypes);
-    pkgs.stdenv.mkDerivation {
+    pkgs.stdenv.mkDerivationNoCC {
       inherit name src;
       buildPhase = ''
         runHook preBuild
@@ -320,7 +320,7 @@ in
       debug ? false,
       ...
     }@args:
-    pkgs.stdenv.mkDerivation {
+    pkgs.stdenv.mkDerivationNoCC {
       inherit name;
       src = pkgs.symlinkJoin {
         inherit name;
@@ -353,6 +353,24 @@ in
       "debug"
       "starfile"
     ];
+
+  buildCC65prg = {
+    name,
+    src,
+    debug ? false
+
+  }@args: let 
+    mainFilename = if builtins.hasAttr "mainFile" args then args.mainFile else "main.c";
+    mainFilePath = "${src}/${mainFilename}";
+  in assert (builtins.pathExists mainFilePath);  pkgs.stdenvNoCC.mkDerivation{
+    inherit name src;
+
+    buildPhase = ''
+      runHook preBuild
+      mkdir -p build
+      cc65 main.c -g ${lib.optionalString (builtins.hasAttr "labelsFile" args) "-l ${args.labelsFile}"}
+    '';
+  };
 
   /**
       Test a cbm program using the vice Emulator

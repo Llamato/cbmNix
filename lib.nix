@@ -134,7 +134,7 @@ in
     Build a basic program for the 6500 series of processors using the petcat's basic tokenizer
 
     # Type:
-     `buildBasicPrg = { targetSystem, ... } @ args: Derivation`
+     `buildBasicPrgs = { targetSystem, ... } @ args: Derivation`
 
     # Args:
     - name (String): The name of the resulting derivation.

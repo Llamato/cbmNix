@@ -159,7 +159,7 @@ in
       debug ? false,
       ...
     }@args:
-    pkgs.stdenv.mkDerivationNoCC {
+    pkgs.stdenvNoCC.mkDerivation {
       inherit name src;
       buildPhase = ''
         runHook preBuild
@@ -220,7 +220,7 @@ in
 
       nameArgs = lib.concatMapStringsSep " -o " (f: "-name ${lib.escapeShellArg f}") includedFiles;
     in
-    pkgs.stdenv.mkDerivationNoCC {
+    pkgs.stdenvNoCC.mkDerivation {
       inherit name src;
 
       buildPhase = ''
@@ -269,7 +269,7 @@ in
       ...
     }@args:
     assert (lib.assertOneOf "cbmFileType" cbmFileType petcatSupportedCbmFileTypes);
-    pkgs.stdenv.mkDerivationNoCC {
+    pkgs.stdenvNoCC.mkDerivation {
       inherit name src;
       buildPhase = ''
         runHook preBuild
@@ -320,7 +320,7 @@ in
       debug ? false,
       ...
     }@args:
-    pkgs.stdenv.mkDerivationNoCC {
+    pkgs.stdenvNoCC.mkDerivation {
       inherit name;
       src = pkgs.symlinkJoin {
         inherit name;
